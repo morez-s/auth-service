@@ -24,7 +24,7 @@ class AuthRequest extends FormRequest
     public function rules()
     {
         return [
-            'mobile' => ['required', 'string', 'size:11', 'exists:users,mobile'],
+            'mobile' => ['required', 'string', 'size:11'],
             'password' => ['required', 'string'],
         ];
     }

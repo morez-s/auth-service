@@ -1,0 +1,186 @@
+{
+	"info": {
+		"_postman_id": "17e2dec6-de1d-4230-b328-ec7da2d36fe9",
+		"name": "Arad-Test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6569471",
+		"_collection_link": "https://gold-comet-7143.postman.co/workspace/My-Workspace~74eaffb6-feb6-41e9-82f8-cbdd5304368f/collection/6569471-17e2dec6-de1d-4230-b328-ec7da2d36fe9?action=share&source=collection_link&creator=6569471"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mobile\": \"09123456789\",\n    \"password\": \"1234567\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_service_url}}/login",
+							"host": [
+								"{{auth_service_url}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "9|q9T0f8EeOX9H2f8uzFUosav3plSIZp8sCUwJGDOY4b268024",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_service_url}}/logout",
+							"host": [
+								"{{auth_service_url}}"
+							],
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Message",
+			"item": [
+				{
+					"name": "Store",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"پیام اول\",\n    \"body\": \"این متن پیام اول است.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{message_service_url}}/",
+							"host": [
+								"{{message_service_url}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "auth_domain",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_service_url",
+			"value": "{{auth_domain}}/api/auth",
+			"type": "string"
+		},
+		{
+			"key": "message_domain",
+			"value": "http://localhost:8001",
+			"type": "string"
+		},
+		{
+			"key": "message_service_url",
+			"value": "{{message_domain}}/api/messages",
+			"type": "string"
+		}
+	]
+}

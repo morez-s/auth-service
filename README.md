@@ -16,4 +16,4 @@ Getting Started
 Documents
 ---------
 
-APIs Postman Collection: https://github.com/morez-s/auth_service/blob/main/public/docs/Arad-Test.postman_collection.json
+APIs Postman Collection: https://github.com/morez-s/auth-service/blob/main/public/docs/Arad-Test.postman_collection.json

@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -46,6 +47,13 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        $this->renderable(function (AuthenticationException $exception, $request) {
+            return prepareUnsuccessfulResponse(
+                trans('messages.response.unsuccessful.authentication'),
+                401
+            );
         });
 
         $this->renderable(function (ValidationException $exception, $request) {

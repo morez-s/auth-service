@@ -27,4 +27,10 @@ class AuthService
         // return token
         return $user->createToken('auth_token')->plainTextToken;
     }
+
+    public function logout($user): void
+    {
+        // revoke user tokens
+        $user->tokens()->delete();
+    }
 }
